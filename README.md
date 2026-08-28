@@ -461,6 +461,12 @@ Current Optimizations
 | LinkedIn unavailable | Pipeline continues normally |
 | Portfolio unavailable | Pipeline continues normally |
 | LLM timeout | Restart Ollama or reduce prompt size |
+| PyTorch not installed / import error | `pip install torch` (see the Installation section); verify with `python -c "import torch"` |
+| EasyOCR fails to initialize | Reinstall `easyocr` and its dependency `torch`; check the model directory is writable on first download |
+| PDF parsing fails | Confirm the file is a valid PDF and not password-protected; check `pymupdf` is installed (`pip show pymupdf`) |
+| Watch mode does not detect new resumes | Make sure the watched folder path is correct and Watchdog is installed; on Windows, avoid network drives that do not report file events |
+| Windows permission / file lock errors | Run the terminal without "Read only" restrictions, close Excel/Word holding the output file, and avoid paths under `Program Files` (use a user folder instead) |
+| Port 11434 already in use | `ollama serve` may already be running; check with `netstat -ano \| findstr 11434` and stop the conflicting process |
 
 ---
 
